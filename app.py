@@ -86,6 +86,7 @@ def recommend():
     Return JSON only, no markdown:
     {{
         "dish": "one suggested dish",
+        "price": "estimated price range for that dish e.g. $12-16",
         "keywords": ["2-4 short phrases for why this fits the user"]
     }}
     """
@@ -99,6 +100,7 @@ def recommend():
     return jsonify({
         "restaurant_name": best["name"],
         "dish": card["dish"],
+        "price": card["price"],
         "keywords": card["keywords"],
         "address": address,
         "maps_url": maps_url
